@@ -170,6 +170,10 @@ section{padding-top:60px}
 #botbtn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.hello{font:500 italic clamp(22px,3.4vw,29px)/1.3 var(--serif);color:var(--rose);margin-top:14px}
+.momentum{margin-top:90px;text-align:center}
+.momentum #momentum{font:500 italic clamp(32px,5.5vw,50px)/1.2 var(--serif);color:var(--gl);margin-bottom:8px}
+.momentum+footer{margin-top:56px}
 </style>
 </head>
 <body>
@@ -177,7 +181,7 @@ section{padding-top:60px}
 <div id="app" hidden>
 <nav><div class="wrap"><span class="logo"><a class="brand" href="https://www.groomfit.in/BrideFit.html">BrideFit</a><span class="by">by GroomFit</span></span><div class="navbtns"><a href="#progress">Progress</a><a href="#plan">Plan &amp; history</a><a href="#log">Weigh-ins</a><a href="#plan" id="navweek" class="now">Current week</a><a href="#" id="navask">Ask</a></div></div></nav>
 <div class="wrap hero">
-  <div><div class="eyebrow" id="who"></div><h1>Your transformation,<br><em>week by week</em></h1><p class="mu" id="sub">Loading your report…</p><div class="journey" id="journey"></div></div>
+  <div><div class="eyebrow" id="who"></div><p class="hello" id="hello"></p><h1>Your transformation,<br><em>week by week</em></h1><p class="mu" id="sub">Loading your report…</p><div class="journey" id="journey"></div></div>
   <div class="count"><b id="days">–</b><span class="sm mu">days to your wedding</span></div>
 </div>
 <main class="wrap">
@@ -208,6 +212,7 @@ section{padding-top:60px}
   </div>
 </section>
 </main>
+<div class="wrap momentum"><p id="momentum"></p><p class="mu" id="momentumSub"></p></div>
 <footer><div class="wrap"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="mu sm">Feel Beautiful. Feel Confident.  · <a href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a></p><p class="mu sm">Private report. Food values are estimates. This is coaching guidance, not medical advice.</p></div></footer>
 <button class="primary" id="botbtn" type="button" hidden>Ask a question</button>
 <aside id="bot" aria-label="BrideFit assistant" hidden><div class="top"><h3>Ask BrideFit</h3><button type="button" id="botclose">Close</button></div><div id="thread" aria-live="polite"></div><div id="bchips" class="chips"></div><form class="form" id="bform"><input class="grow" id="bq" placeholder="What did I eat on 4 Nov?" maxlength="200" aria-label="Your question"><button class="primary">Ask</button></form></aside>
@@ -233,6 +238,7 @@ function progress(){
   $('tiles').innerHTML=tile('Now',last.kg+' kg','on '+fmt(last.date))+tile('Since start',(lost>=0?'−':'+')+Math.abs(lost).toFixed(1)+' kg','from '+D.start+' kg')+tile('To target',Math.max(0,togo).toFixed(1)+' kg','target '+D.target+' kg')+tile('Pace needed',rate.toFixed(2)+' kg','per week until the wedding');
   const pct=Math.min(100,Math.max(0,lost/(D.start-D.target)*100));
   $('journey').innerHTML=`<div class="ends"><span>Start <b>${D.start} kg</b></span><span>Target <b>${D.target} kg</b></span></div><div class="bar"><i style="width:${pct}%"></i></div><p class="sm mu">${Math.round(pct)}% of the way there · now ${last.kg} kg</p>`;
+  $('momentumSub').textContent=(lost>0?lost.toFixed(1)+' kg down already. ':'')+'Every meal and every session counts. '+left+' days to go.';
   chart(w);
   $('wtable').innerHTML='<tr><th>Date</th><th>kg</th><th>Note</th></tr>'+w.slice().reverse().map(x=>`<tr><td>${fmt(x.date)}</td><td>${esc(x.kg)}</td><td class="mu">${esc(x.note)}</td></tr>`).join('');
 }
@@ -469,7 +475,7 @@ function initBot(){
   $('botbtn').onclick=()=>open(true);$('botclose').onclick=()=>open(false);
   $('navask').onclick=e=>{e.preventDefault();open(true)};
   $('bform').onsubmit=e=>{e.preventDefault();const q=$('bq').value.trim();if(q){$('bq').value='';ask(q)}};
-  bubble('Ask me anything from your chat history and plans since 28 September.');
+  bubble('Hi '+D.client.split(' ')[0]+', you are doing great. Ask me anything from your chat history and plans since 28 September.');
   ['What did I eat on 4 Nov?','Best deadlift','What should I eat tomorrow?','How is my weight?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('bchips').appendChild(b)});
 }
 
@@ -492,6 +498,9 @@ function start(j){
   D=j;weeks=D.weeks;
   $('lock').hidden=true;$('app').hidden=false;
   $('who').textContent='Prepared for '+D.client;
+  const first=D.client.split(' ')[0];
+  $('hello').textContent='Welcome, '+first+'. You are progressing very well.';
+  $('momentum').textContent='Keep up the momentum, '+first+'.';
   const tm=new Date(t(today)+DAY).toISOString().slice(0,10);
   wi=weeks.findIndex(w=>inWeek(tm,w));if(wi<0)wi=tm<weeks[0].start?0:weeks.length-1;
   day=inWeek(today,weeks[wi])?(now.getDay()+6)%7:0;
