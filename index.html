@@ -174,6 +174,12 @@ section{padding-top:60px}
 .momentum{margin-top:90px;text-align:center}
 .momentum #momentum{font:500 italic clamp(32px,5.5vw,50px)/1.2 var(--serif);color:var(--gl);margin-bottom:8px}
 .momentum+footer{margin-top:56px}
+#wabtn{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#25d366;color:#05230f;font-weight:500;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.7)}
+.promo{margin-top:56px}
+.promo{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;width:calc(100% - 48px);max-width:972px;padding-top:28px;padding-bottom:28px;border:1px solid var(--ln2);border-radius:24px;background:linear-gradient(120deg,rgba(232,154,173,.16),rgba(236,208,138,.1))}
+.promo>div{flex:1 1 320px}.promo h3{font-size:34px;font-style:italic;font-weight:500;color:var(--rose);margin:4px 0}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--grad);color:#1b1406;font-weight:500;text-decoration:none}
+@media(max-width:640px){#wabtn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.promo{width:calc(100% - 32px);text-align:center}.promo .cta{width:100%}}
 </style>
 </head>
 <body>
@@ -213,7 +219,9 @@ section{padding-top:60px}
 </section>
 </main>
 <div class="wrap momentum"><p id="momentum"></p><p class="mu" id="momentumSub"></p></div>
+<aside class="wrap promo"><div><div class="eyebrow">For your big day</div><h3>Invite Affair</h3><p class="mu">Your transformation is under way. Are your wedding invitations? Let Invite Affair help you invite your people in style.</p></div><a class="cta" id="invbtn" target="_blank" rel="noopener" href="https://wa.me/919588859960">Ask about invitations</a></aside>
 <footer><div class="wrap"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="mu sm">Feel Beautiful. Feel Confident.  · <a href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a></p><p class="mu sm">Private report. Food values are estimates. This is coaching guidance, not medical advice.</p></div></footer>
+<a id="wabtn" target="_blank" rel="noopener" href="https://wa.me/919588859960">WhatsApp us</a>
 <button class="primary" id="botbtn" type="button" hidden>Ask a question</button>
 <aside id="bot" aria-label="BrideFit assistant" hidden><div class="top"><h3>Ask BrideFit</h3><button type="button" id="botclose">Close</button></div><div id="thread" aria-live="polite"></div><div id="bchips" class="chips"></div><form class="form" id="bform"><input class="grow" id="bq" placeholder="What did I eat on 4 Nov?" maxlength="200" aria-label="Your question"><button class="primary">Ask</button></form></aside>
 </div>
@@ -490,7 +498,7 @@ function log(event,detail='',answer=''){
 }
 $('lnote').hidden=!LOG_URL;
 $('app').addEventListener('click',e=>{
-  const b=e.target.closest('.navbtns a,[data-w],[data-tab],[data-d],#botbtn');
+  const b=e.target.closest('.navbtns a,[data-w],[data-tab],[data-d],#botbtn,#wabtn,#invbtn');
   if(b)log('Clicked',(b.dataset.w!=null?'Week: ':b.dataset.tab?'Tab: ':b.dataset.d!=null?'Day: ':'Button: ')+b.innerText.replace(/\s+/g,' ').trim());
 },true);
 
@@ -499,6 +507,9 @@ function start(j){
   $('lock').hidden=true;$('app').hidden=false;
   $('who').textContent='Prepared for '+D.client;
   const first=D.client.split(' ')[0];
+  const wa=m=>'https://wa.me/919588859960?text='+encodeURIComponent('Hi BrideFit, this is '+(visitor||first)+'. '+m);
+  $('wabtn').href=wa('I have a question about my plan.');
+  $('invbtn').href=wa('I would like to know about Invite Affair wedding invitations.');
   $('hello').textContent='Welcome, '+first+'. You are progressing very well.';
   $('momentum').textContent='Keep up the momentum, '+first+'.';
   const tm=new Date(t(today)+DAY).toISOString().slice(0,10);
