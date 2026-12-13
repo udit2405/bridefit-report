@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrideFit Report</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--s1:#121212;--s2:#1a1a1a;--fg:#f5f0e8;--mu:#a39a88;--ln:#2a251c;--gold:#c9a84c;--gl:#e8c96a;--rose:#e89aad;--good:#8fcf9a;--bad:#e59a7a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--fg);font:300 16px/1.55 Outfit,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(38px,7vw,62px)}h2{font-size:32px;margin-bottom:6px}h3{font-size:23px}
+a{color:var(--gl)}
+.brand{font:600 26px 'Cormorant Garamond',serif;color:var(--rose);text-decoration:none}
+.by{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);margin-left:8px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.mu{color:var(--mu)}.sm{font-size:13.5px}
+header{padding:28px 0 8px}
+.hero{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;padding:40px 0 26px}
+.count{border:1px solid var(--gold);border-radius:16px;padding:16px 26px;text-align:center}
+.count b{display:block;font:600 52px/1 'Cormorant Garamond',serif;color:var(--gl)}
+nav{position:sticky;top:0;z-index:5;background:rgba(8,8,8,.94);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:13px;padding-bottom:13px}
+nav a{color:var(--mu);text-decoration:none;font-size:14px;white-space:nowrap}nav a:hover{color:var(--gl)}
+section{padding:52px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.tile{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.tile b{display:block;font:600 30px/1.1 'Cormorant Garamond',serif;color:var(--gl);margin:6px 0 2px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:22px;margin-top:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.two>*{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:500;text-align:right;padding:0 0 10px 12px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:9px 0 9px 12px;border-top:1px solid var(--ln);text-align:right}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-115%)}
+button,input,textarea{font:inherit;color:var(--fg)}
+button{cursor:pointer;background:none;border:1px solid var(--ln);border-radius:999px;padding:8px 18px}
+button:hover{border-color:var(--gold)}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gl);outline-offset:2px}
+.primary{background:var(--gold);border-color:var(--gold);color:#111;font-weight:500}
+input,textarea{background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;min-width:0}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;margin-top:16px;scroll-snap-type:x proximity}
+.wk{flex:0 0 auto;text-align:left;border-radius:14px;padding:10px 16px;scroll-snap-align:start;background:var(--s1)}
+.wk b{display:block;font-weight:500;font-size:14.5px;white-space:nowrap}
+.wk span{display:block;font-size:12px;color:var(--mu);white-space:nowrap}
+.wk[aria-pressed=true]{border-color:var(--gold);background:#1d180c}.wk[aria-pressed=true] b{color:var(--gl)}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--ln);margin-top:30px;overflow-x:auto}
+.tabs button{border:0;border-radius:0;border-bottom:2px solid transparent;padding:10px 0;color:var(--mu);white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--gold)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:20px 0 4px}
+.day{flex:1 0 64px;border-radius:12px;padding:8px 6px;text-align:center}
+.day b{display:block;font-weight:500}.day span{font-size:11.5px;color:var(--mu)}
+.day[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}.day[aria-pressed=true] span{color:#3a2f10}
+.sum{display:flex;flex-wrap:wrap;gap:34px;padding:22px 0 8px}
+.sum b{display:block;font:600 34px/1 'Cormorant Garamond',serif;color:var(--gl)}
+.meal{display:grid;grid-template-columns:110px 1fr auto;gap:20px;padding:22px 0;border-top:1px solid var(--ln);align-items:start}
+.meal ul,.opt ul{list-style:none}
+.meal li{padding:2px 0}
+.macro{text-align:right;white-space:nowrap}
+.macro b{display:block;font:600 24px/1 'Cormorant Garamond',serif}
+.macro span{font-size:12.5px;color:var(--mu)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.opt{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.opt .eyebrow{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.group{margin-top:28px}
+.ex{display:grid;grid-template-columns:28px 1fr auto;gap:14px;padding:16px 0;border-top:1px solid var(--ln)}
+.ex .n{color:var(--gold);font-size:13px;padding-top:3px}
+.ex h4{font-weight:500;font-size:16.5px}
+.ex .set{text-align:right;max-width:240px}
+.ex .set b{display:block;font:600 22px/1.15 'Cormorant Garamond',serif;color:var(--gl)}
+details{margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}
+summary{cursor:pointer;color:var(--gl);font-size:14.5px}
+details p{margin-top:10px}
+.log{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:20px;margin-top:14px}
+.log .lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:28px;margin-top:10px}
+.log .lines div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--ln);font-size:14px}
+.log .lines span:last-child{text-align:right;color:var(--mu)}
+.form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.form .grow{flex:1 1 220px}
+.msg{padding:12px 16px;border-radius:14px;margin-top:10px;max-width:85%;white-space:pre-wrap;background:var(--s2)}
+.msg.me{margin-left:auto;background:#2a2210}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{font-size:13.5px}
+footer{margin-top:70px;border-top:1px solid var(--ln);padding:28px 0 48px}
+@media(max-width:620px){.meal{grid-template-columns:1fr auto;gap:6px 14px}.meal>.eyebrow{grid-column:1/-1}.ex{grid-template-columns:22px 1fr}.ex .set{grid-column:2;text-align:left;max-width:none}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lock{max-width:360px;margin:18vh auto;padding:0 20px;text-align:center}.lock input{width:100%;margin:18px 0 10px;text-align:center}.lock button{width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form class="lock" id="lock"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><input type="password" id="pw" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button class="primary" id="open">Open report</button><p class="sm mu" id="lstat" role="status"></p></form>
+<div id="app" hidden>
+<header class="wrap"><a class="brand" href="https://www.groomfit.in/BrideFit.html">BrideFit</a><span class="by">by GroomFit</span></header>
+<div class="wrap hero">
+  <div><div class="eyebrow" id="who"></div><h1>Your transformation,<br>week by week</h1><p class="mu" id="sub">Loading your report…</p></div>
+  <div class="count"><b id="days">–</b><span class="sm mu">days to your wedding</span></div>
+</div>
+<nav><div class="wrap"><a href="#progress">Progress</a><a href="#plan">Plans &amp; history</a><a href="#log">Weigh-ins</a></div></nav>
+<main class="wrap">
+<section id="progress">
+  <h2>Progress</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><div class="eyebrow">Weight, kg</div><div class="chart" id="chart"></div><p class="sm mu">Dashed line is the pace needed to reach the target. Two readings came from different scales.</p></div>
+  <div class="two">
+    <div class="card"><h3>Body scan</h3><p class="sm mu" id="bcaNote"></p><div class="scroll"><table id="bca"></table></div><p class="sm mu" id="bcaT"></p></div>
+    <div>
+      <div class="card"><h3>Strength, then and now</h3><table id="strength"></table><p class="sm mu">From your shared session logs. Bars and machines differ between gyms.</p></div>
+      <div class="card"><h3>Starting measurements</h3><table id="measure"></table></div>
+    </div>
+  </div>
+</section>
+<section id="plan">
+  <h2>Plans &amp; history</h2>
+  <p class="mu">Pick a week to see its diet goals, training and what you did.</p>
+  <div class="rail" id="rail"></div>
+  <div id="weekHead"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel"></div>
+</section>
+<section id="log">
+  <h2>Weigh-ins</h2>
+  <div class="card">
+            <div class="scroll"><table id="wtable"></table></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="mu sm">Feel Beautiful. Feel Confident.  · <a href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a></p><p class="mu sm">Private report. Food values are estimates. This is coaching guidance, not medical advice.</p></div></footer>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const t=s=>Date.parse(s+'T00:00:00Z');
+const fmt=s=>{const d=new Date(t(s));return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
+const now=new Date(),today=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let D,weeks,wi=0,tab='food',day=0,extraW=[],notes=[],db=null,canWrite=false,sample=null,chat=[];
+
+const weighins=()=>{const m=new Map(D.weighins.map(w=>[w.date,w]));extraW.forEach(w=>m.set(w.date,w));return [...m.values()].sort((a,b)=>a.date.localeCompare(b.date))};
+
+/* ---------- progress ---------- */
+function progress(){
+  const w=weighins(),last=w[w.length-1],left=Math.max(0,Math.ceil((t(D.wedding)-t(today))/DAY));
+  $('days').textContent=left;
+  const lost=D.start-last.kg,togo=last.kg-D.target,rate=togo>0&&left>0?togo/(left/7):0;
+  const tile=(k,v,s)=>`<div class="tile"><span class="eyebrow">${k}</span><b>${v}</b><span class="sm mu">${s}</span></div>`;
+  $('tiles').innerHTML=tile('Now',last.kg+' kg','on '+fmt(last.date))+tile('Since start',(lost>=0?'−':'+')+Math.abs(lost).toFixed(1)+' kg','from '+D.start+' kg')+tile('To target',Math.max(0,togo).toFixed(1)+' kg','target '+D.target+' kg')+tile('Pace needed',rate.toFixed(2)+' kg','per week until the wedding');
+  chart(w);
+  $('wtable').innerHTML='<tr><th>Date</th><th>kg</th><th>Note</th></tr>'+w.slice().reverse().map(x=>`<tr><td>${fmt(x.date)}</td><td>${esc(x.kg)}</td><td class="mu">${esc(x.note)}</td></tr>`).join('');
+}
+function chart(w){
+  const box=$('chart'),W=Math.max(300,box.clientWidth||900),H=W<500?240:300,L=34,R=16,T=18,B=28;
+  const x0=t(w[0].date),x1=t(D.wedding),lo=Math.floor(Math.min(D.target,...w.map(p=>p.kg))-1),hi=Math.ceil(Math.max(...w.map(p=>p.kg))+.5);
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),last=w[w.length-1];
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight from ${w[0].kg} kg to ${last.kg} kg, target ${D.target} kg">`;
+  for(let v=lo+1;v<=hi;v+=2)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a251c"/><text x="0" y="${Y(v)+4}" fill="#a39a88" font-size="12">${v}</text>`;
+  ['2026-10-01','2026-11-01','2026-12-01','2027-01-01','2027-02-01'].forEach(m=>{if(t(m)>x0)s+=`<text x="${X(t(m))}" y="${H-6}" fill="#a39a88" font-size="12" text-anchor="middle">${MON[+m.slice(5,7)-1]}</text>`});
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(D.target)}" y2="${Y(D.target)}" stroke="#e89aad" stroke-dasharray="2 4"/><text x="${W-R}" y="${Y(D.target)-7}" fill="#e89aad" font-size="12" text-anchor="end">Target ${D.target}</text>`;
+  s+=`<line x1="${X(t(last.date))}" y1="${Y(last.kg)}" x2="${X(x1)}" y2="${Y(D.target)}" stroke="#c9a84c" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/>`;
+  s+=`<polyline fill="none" stroke="#e8c96a" stroke-width="2.5" stroke-linejoin="round" points="${w.map(p=>X(t(p.date))+','+Y(p.kg)).join(' ')}"/>`;
+  w.forEach((p,i)=>s+=`<circle cx="${X(t(p.date))}" cy="${Y(p.kg)}" r="4" fill="#e8c96a" stroke="#121212" stroke-width="2"/>`);
+  s+=`<text x="${X(t(last.date))+8}" y="${Y(last.kg)-10}" fill="#f5f0e8" font-size="13">${last.kg}</text>`;
+  box.innerHTML=s+'</svg><div class="tip" hidden></div>';
+  const svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;
+    const p=w.reduce((a,b)=>Math.abs(X(t(b.date))-px)<Math.abs(X(t(a.date))-px)?b:a);
+    tip.hidden=false;tip.style.left=Math.min(r.width-70,Math.max(70,X(t(p.date))*r.width/W))+'px';tip.style.top=Y(p.kg)*r.height/H+'px';tip.textContent=fmt(p.date)+' · '+p.kg+' kg'};
+  svg.onpointerleave=()=>tip.hidden=true;
+}
+function statics(){
+  $('sub').textContent='Updated '+fmt(D.updated)+' · Coach '+D.coach+' · Wedding '+D.events.map(e=>e[0]).join(', ')+' 2027';
+  const b=D.inbody;$('bcaNote').textContent=b.note;$('bcaT').textContent=b.targets;
+  $('bca').innerHTML=`<tr><th>Measure</th><th>${b.dates[0]}</th><th>${b.dates[1]}</th><th>Change</th></tr>`+b.rows.map(([n,u,a,c,dir])=>{const d=+(c-a).toFixed(2);const cls=!d||!dir?'mu':(d*dir>0?'good':'bad');return `<tr><td>${n} <span class="mu sm">${u}</span></td><td>${a}</td><td>${c}</td><td class="${cls}">${d>0?'+':d<0?'−':''}${Math.abs(d)}</td></tr>`}).join('');
+  $('strength').innerHTML=D.strength.map(([n,a,ad,c,cd])=>`<tr><td>${n}</td><td class="mu">${a}<br><span class="sm">${ad}</span></td><td>${c}<br><span class="sm mu">${cd}</span></td></tr>`).join('');
+  $('measure').innerHTML=D.measure.rows.map(([n,v])=>`<tr><td>${n}</td><td>${v} cm</td></tr>`).join('')+`<tr><td class="mu sm">Taken ${D.measure.date} · height ${D.height} cm</td><td></td></tr>`;
+}
+
+/* ---------- week explorer ---------- */
+const inWeek=(d,w)=>d>=w.start&&d<=w.end;
+const weekLogs=w=>D.logs.filter(l=>inWeek(l.date,w));
+function rail(){
+  $('rail').innerHTML=weeks.map((w,i)=>`<button class="wk" aria-pressed="${i===wi}" data-w="${i}"><b>${fmt(w.start)} – ${fmt(w.end)}</b><span>${inWeek(today,w)?'This week · ':w.start>today?'Next · ':''}${esc(w.phase)}</span></button>`).join('');
+  const el=$('rail').children[wi];$('rail').scrollLeft=el.offsetLeft-$('rail').offsetLeft-40;
+}
+function head(){
+  const w=weeks[wi],p=D.diets[w.diet],tr=D.training[w.train],n=weekLogs(w).length,kg=weighins().filter(x=>inWeek(x.date,w));
+  const tile=(k,v,s)=>`<div class="tile"><span class="eyebrow">${k}</span><b>${esc(v)}</b><span class="sm mu">${esc(s)}</span></div>`;
+  $('weekHead').innerHTML=`<div class="tiles">`+tile('Calorie goal',p.goal.kcal,'kcal a day · diet '+p.name.split(' · ')[0])+tile('Protein goal',p.goal.p,'a day')+tile('Training',tr.name,'sent '+tr.sent)+tile(kg.length?'Weigh-in':'Sessions logged',kg.length?kg[kg.length-1].kg+' kg':n,kg.length?fmt(kg[kg.length-1].date)+' · '+n+' sessions logged':'this week')+`</div><p class="mu sm" style="margin-top:14px">${esc(w.food)}</p>`;
+  $('tabs').innerHTML=[['food','Nutrition'],['train','Training'],['did','What you did']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('');
+}
+const dayPills=(w,extra)=>`<div class="days">`+DN.map((n,i)=>`<button class="day" aria-pressed="${day===i}" data-d="${i}"><b>${n}</b><span>${fmt(new Date(t(w.start)+i*DAY).toISOString().slice(0,10))}</span></button>`).join('')+(extra?`<button class="day" aria-pressed="${day===7}" data-d="7"><b>Swaps</b><span>options</span></button>`:'')+`</div>`;
+const items=f=>f.split(/\s*(?:\+|;|,(?![^(]*\)))\s*/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+function optionsHTML(list){return list.map(g=>`<div class="group"><h3>${g.m} <span class="mu sm">pick one</span></h3><div class="opts">`+g.options.map(o=>`<div class="opt"><div class="eyebrow"><span>Option ${o.o}</span><span>${o.kcal} kcal</span></div><ul>${items(o.food)}</ul><p class="sm mu" style="margin-top:8px">${['p','c','f'].filter(k=>o[k]!=null).map(k=>k.toUpperCase()+' '+o[k]+' g').join(' · ')}</p></div>`).join('')+`</div></div>`).join('')}
+function food(w){
+  const p=D.diets[w.diet];let h=`<p class="mu" style="margin-top:20px">${esc(p.name)} · sent ${esc(p.sent)}. ${esc(p.style)}.</p>`;
+  if(!p.days)return h+optionsHTML(p.options);
+  if(day===7&&!p.options)day=0;
+  h+=dayPills(w,!!p.options);
+  if(day===7)return h+optionsHTML(p.options);
+  const d=p.days[day];
+  h+=`<div class="sum"><div><b>${d.t.kcal}</b><span class="eyebrow">kcal</span></div><div><b>${d.t.p} g</b><span class="eyebrow">protein</span></div>${d.t.c!=null?`<div><b>${d.t.c} g</b><span class="eyebrow">carbs</span></div>`:''}${d.t.f!=null?`<div><b>${d.t.f} g</b><span class="eyebrow">fat</span></div>`:''}${d.label?`<div class="mu" style="align-self:center">${esc(d.label)}</div>`:''}</div>`;
+  return h+d.meals.map(m=>`<div class="meal"><div class="eyebrow">${m.m}</div><ul>${items(m.food)}</ul><div class="macro"><b>${m.kcal}</b><span>kcal</span><br><span>${['p','c','f'].filter(k=>m[k]!=null).map(k=>k.toUpperCase()+' '+m[k]).join(' · ')}</span></div></div>`).join('');
+}
+function train(w){
+  const p=D.training[w.train],s=p.days[DN[day===7?0:day]];
+  let h=`<p class="mu" style="margin-top:20px">${esc(p.name)} · ${esc(p.summary)}</p>`+dayPills(w,false);
+  h+=`<div style="padding:22px 0 14px"><h3>${esc(s.name)}</h3><p class="mu">${esc(s.focus)}</p></div>`;
+  h+=s.ex.map((e,i)=>`<div class="ex"><span class="n">${i+1}</span><div><h4>${esc(e.n)}</h4><p class="sm mu">${esc(e.cue)}</p></div><div class="set"><b>${esc(e.s)}</b><span class="sm mu">${esc([e.tempo&&'tempo '+e.tempo,e.rest&&e.rest!=='—'&&'rest '+e.rest].filter(Boolean).join(' · '))}</span></div></div>`).join('');
+  if(s.notes&&s.notes.length)h+=`<details><summary>Warm-up, cardio and coach notes</summary>${s.notes.map(n=>`<p class="sm mu">${esc(n)}</p>`).join('')}</details>`;
+  return h;
+}
+function did(w){
+  const l=weekLogs(w),mine=notes.filter(n=>inWeek(n.date,w));
+  let h=l.concat(mine.map(n=>({date:n.date,title:'Note',note:n.text,ex:[]}))).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<article class="log"><div class="eyebrow">${DN[(new Date(t(x.date)).getUTCDay()+6)%7]} ${fmt(x.date)}</div><h3>${esc(x.title)}</h3>${x.note?`<p class="sm mu">${esc(x.note)}</p>`:''}${x.ex.length?`<div class="lines">${x.ex.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div>`:''}</article>`).join('');
+  if(!h)h=`<p class="mu" style="margin-top:24px">${w.end>=today?'Nothing logged yet for this week.':'No sessions were shared this week.'}</p>`;
+  if(canWrite)h+=`<form class="form" id="nform"><input type="date" id="nd" required min="${w.start}" max="${w.end}" value="${inWeek(today,w)?today:w.start}" aria-label="Date"><input class="grow" id="nt" required maxlength="600" placeholder="Add a session or food note" aria-label="Note"><button class="primary">Add note</button></form><p class="sm mu" id="nstat" role="status"></p>`;
+  return h;
+}
+function panel(){
+  const w=weeks[wi];
+  let h=(tab==='food'?food:tab==='train'?train:did)(w);
+  const ex=D.extras.filter(e=>w.extras.includes(e.id)&&(tab==='food'?/^travel(day|food)$|^multiday$/.test(e.id):tab==='train'?/^(mobility|travelwork|hotel)$/.test(e.id):false));
+  h+=ex.map(e=>`<details><summary>${esc(e.name)} · sent ${esc(e.sent)}</summary>${e.items.map(i=>`<div class="ex"><span class="n">·</span><div><h4>${esc(i.n)}</h4><p class="sm mu">${esc(i.cue)}</p></div><div class="set"><span class="sm">${esc(i.s)}</span></div></div>`).join('')}</details>`).join('');
+  $('panel').innerHTML=h;
+}
+function show(){head();panel()}
+$('rail').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wi=+b.dataset.w;[...$('rail').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===wi));show()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;if(day===7)day=0;show()};
+$('panel').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;day=+b.dataset.d;panel()};
+/* ---------- start ---------- */
+function start(j){
+  D=j;weeks=D.weeks;
+  $('lock').hidden=true;$('app').hidden=false;
+  $('who').textContent='Prepared for '+D.client;
+  const tm=new Date(t(today)+DAY).toISOString().slice(0,10);
+  wi=weeks.findIndex(w=>inWeek(tm,w));if(wi<0)wi=tm<weeks[0].start?0:weeks.length-1;
+  day=inWeek(today,weeks[wi])?(now.getDay()+6)%7:0;
+  statics();progress();rail();show();
+  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;chart(weighins())}});
+}
+async function unlock(pass){
+  const res=await fetch('data.enc',{cache:'no-cache'});if(!res.ok)throw new Error('load');
+  const b=new Uint8Array(await res.arrayBuffer());
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+$('lock').onsubmit=async e=>{e.preventDefault();$('open').disabled=true;$('lstat').textContent='Opening…';
+  try{start(await unlock($('pw').value.trim().toLowerCase()))}
+  catch(err){$('lstat').textContent=err.message==='load'?'The report did not load. Reload the page.':'That password did not work.';$('open').disabled=false}
+};
+})();
+</script>
+</body>
+</html>
