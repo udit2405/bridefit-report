@@ -180,6 +180,14 @@ section{padding-top:60px}
 .promo>div{flex:1 1 320px}.promo h3{font-size:34px;font-style:italic;font-weight:500;color:var(--rose);margin:4px 0}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--grad);color:#1b1406;font-weight:500;text-decoration:none}
 @media(max-width:640px){#wabtn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.promo{width:calc(100% - 32px);text-align:center}.promo .cta{width:100%}}
+footer{text-align:left;background:linear-gradient(180deg,transparent,rgba(201,168,76,.06))}
+.fgrid{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:36px}
+footer h4{margin-bottom:6px}footer .fgrid p{margin-top:10px}
+footer .fgrid a{text-decoration:none}footer .fgrid a:hover{text-decoration:underline}
+.ghost{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 22px;border:1px solid var(--gold);border-radius:999px}
+.notice{margin-top:34px;padding:16px 20px;border:1px solid var(--ln2);border-radius:14px;text-align:center;color:var(--gl)}
+.legal{text-align:center;margin-top:18px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr;gap:28px;text-align:center}}
 </style>
 </head>
 <body>
@@ -220,7 +228,20 @@ section{padding-top:60px}
 </main>
 <div class="wrap momentum"><p id="momentum"></p><p class="mu" id="momentumSub"></p></div>
 <aside class="wrap promo"><div><div class="eyebrow">For your big day</div><h3>Invite Affair</h3><p class="mu">Your transformation is under way. Are your wedding invitations? Let Invite Affair help you invite your people in style.</p></div><a class="cta" id="invbtn" target="_blank" rel="noopener noreferrer" href="https://www.groomfit.in/invite-affair/#inside">Explore Invite Affair</a></aside>
-<footer><div class="wrap"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="mu sm">Feel Beautiful. Feel Confident.  · <a href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a></p><p class="mu sm">Private report. Food values are estimates. This is coaching guidance, not medical advice.</p></div></footer>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="mu sm">Feel Beautiful. Feel Confident.</p>
+      <p class="sm"><a target="_blank" rel="noopener" href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a><br><a target="_blank" rel="noopener" href="https://www.groomfit.in/BrideFit.html">groomfit.in/BrideFit</a></p></div>
+    <div><h4 class="eyebrow">Privacy</h4>
+      <p class="mu sm">This report is personal and password protected. Please do not share the link and password with others.</p>
+      <p class="mu sm">When you use it, we record the name you enter, the time, your device and browser, what you click, your chat questions and the answers, and failed password attempts. This is saved in a Google Sheet kept by BrideFit. Passwords are not recorded.</p></div>
+    <div><h4 class="eyebrow">Have an objection?</h4>
+      <p class="mu sm">If something here is wrong, or you want your information corrected or removed, get in touch with us.</p>
+      <a class="ghost" id="objbtn" target="_blank" rel="noopener" href="https://wa.me/919588859960?text=Hi%20BrideFit%2C%20I%20have%20a%20concern%20about%20my%20report.">Get in touch</a></div>
+  </div>
+  <p class="notice">Facts might not be perfect. Please contact your coach in case of any issues.</p>
+  <p class="mu sm legal">Food values are estimates. This is coaching guidance, not medical advice.<br>© 2026 BrideFit by GroomFit</p>
+</div></footer>
 <a id="wabtn" target="_blank" rel="noopener" href="https://wa.me/919588859960">WhatsApp us</a>
 <button class="primary" id="botbtn" type="button" hidden>Ask a question</button>
 <aside id="bot" aria-label="BrideFit assistant" hidden><div class="top"><h3>Ask BrideFit</h3><button type="button" id="botclose">Close</button></div><div id="thread" aria-live="polite"></div><div id="bchips" class="chips"></div><form class="form" id="bform"><input class="grow" id="bq" placeholder="What did I eat on 4 Nov?" maxlength="200" aria-label="Your question"><button class="primary">Ask</button></form></aside>
@@ -498,7 +519,7 @@ function log(event,detail='',answer=''){
 }
 $('lnote').hidden=!LOG_URL;
 $('app').addEventListener('click',e=>{
-  const b=e.target.closest('.navbtns a,[data-w],[data-tab],[data-d],#botbtn,#wabtn,#invbtn');
+  const b=e.target.closest('.navbtns a,[data-w],[data-tab],[data-d],#botbtn,#wabtn,#invbtn,#objbtn');
   if(b)log('Clicked',(b.dataset.w!=null?'Week: ':b.dataset.tab?'Tab: ':b.dataset.d!=null?'Day: ':'Button: ')+b.innerText.replace(/\s+/g,' ').trim());
 },true);
 
