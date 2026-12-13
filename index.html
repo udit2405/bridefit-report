@@ -129,7 +129,7 @@ footer p{margin-top:8px}footer .brand{font-size:34px}
 .lock .brand{display:block;font-size:46px;line-height:1}
 .lock .by{display:block;margin:8px 0 0}
 .lock .tag{font:500 italic 21px var(--serif);color:var(--gl);margin-top:22px}
-.lock input{width:100%;margin:22px 0 10px;text-align:center}.lock button{width:100%;padding:12px}
+.lock input{width:100%;margin:0 0 10px;text-align:center}.lock #vname{margin-top:22px}.lock button{width:100%;padding:12px}
 .lock p[role=status]{margin-top:12px;min-height:1.5em}
 
 /* assistant */
@@ -173,7 +173,7 @@ section{padding-top:60px}
 </style>
 </head>
 <body>
-<form class="lock" id="lock"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="tag">Feel Beautiful. Feel Confident.</p><input type="password" id="pw" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button class="primary" id="open">Open report</button><p class="sm mu" id="lstat" role="status"></p></form>
+<form class="lock" id="lock"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="tag">Feel Beautiful. Feel Confident.</p><input type="text" id="vname" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="60" required><input type="password" id="pw" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button class="primary" id="open">Open report</button><p class="sm mu" id="lstat" role="status"></p><p class="sm mu" id="lnote" hidden>Your name and what you do here are recorded by BrideFit.</p></form>
 <div id="app" hidden>
 <nav><div class="wrap"><span class="logo"><a class="brand" href="https://www.groomfit.in/BrideFit.html">BrideFit</a><span class="by">by GroomFit</span></span><div class="navbtns"><a href="#progress">Progress</a><a href="#plan">Plan &amp; history</a><a href="#log">Weigh-ins</a><a href="#plan" id="navweek" class="now">Current week</a><a href="#" id="navask">Ask</a></div></div></nav>
 <div class="wrap hero">
@@ -460,6 +460,7 @@ function bubble(text,me){const d=document.createElement('div');d.className='msg'
 function ask(q){
   bubble(q,true);
   let a;try{a=answer(q)}catch(err){a='Sorry, I could not work that one out. Try asking with a date.'}
+  log('Question',q,a.trim());
   const el=bubble(a.trim()),th=$('thread');th.scrollTop=el.offsetTop-th.offsetTop-40;
 }
 function initBot(){
@@ -471,6 +472,21 @@ function initBot(){
   bubble('Ask me anything from your chat history and plans since 28 September.');
   ['What did I eat on 4 Nov?','Best deadlift','What should I eat tomorrow?','How is my weight?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('bchips').appendChild(b)});
 }
+
+/* ---------- activity log: sent to the BrideFit Google Sheet ---------- */
+const LOG_URL='';
+const visit=Math.random().toString(36).slice(2,10);
+let visitor='';
+function log(event,detail='',answer=''){
+  if(!LOG_URL)return;
+  const body=JSON.stringify({name:visitor,event,detail,answer:answer.slice(0,800),device:navigator.userAgent,visit});
+  fetch(LOG_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body}).catch(()=>{});
+}
+$('lnote').hidden=!LOG_URL;
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('.navbtns a,[data-w],[data-tab],[data-d],#botbtn');
+  if(b)log('Clicked',(b.dataset.w!=null?'Week: ':b.dataset.tab?'Tab: ':b.dataset.d!=null?'Day: ':'Button: ')+b.innerText.replace(/\s+/g,' ').trim());
+},true);
 
 function start(j){
   D=j;weeks=D.weeks;
@@ -491,9 +507,9 @@ async function unlock(pass){
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));
   return JSON.parse(new TextDecoder().decode(plain));
 }
-$('lock').onsubmit=async e=>{e.preventDefault();$('open').disabled=true;$('lstat').textContent='Opening…';
-  try{start(await unlock($('pw').value.trim().toLowerCase()))}
-  catch(err){$('lstat').textContent=err.message==='load'?'The report did not load. Reload the page.':'That password did not work.';$('open').disabled=false}
+$('lock').onsubmit=async e=>{e.preventDefault();visitor=$('vname').value.trim();if(!visitor){$('lstat').textContent='Please enter your name.';return}$('open').disabled=true;$('lstat').textContent='Opening…';
+  try{start(await unlock($('pw').value.trim().toLowerCase()));log('Opened report')}
+  catch(err){if(err.message!=='load')log('Wrong password');$('lstat').textContent=err.message==='load'?'The report did not load. Reload the page.':'That password did not work.';$('open').disabled=false}
 };
 })();
 </script>
