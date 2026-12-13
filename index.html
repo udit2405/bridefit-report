@@ -219,7 +219,7 @@ section{padding-top:60px}
 </section>
 </main>
 <div class="wrap momentum"><p id="momentum"></p><p class="mu" id="momentumSub"></p></div>
-<aside class="wrap promo"><div><div class="eyebrow">For your big day</div><h3>Invite Affair</h3><p class="mu">Your transformation is under way. Are your wedding invitations? Let Invite Affair help you invite your people in style.</p></div><a class="cta" id="invbtn" target="_blank" rel="noopener" href="https://wa.me/919588859960">Ask about invitations</a></aside>
+<aside class="wrap promo"><div><div class="eyebrow">For your big day</div><h3>Invite Affair</h3><p class="mu">Your transformation is under way. Are your wedding invitations? Let Invite Affair help you invite your people in style.</p></div><a class="cta" id="invbtn" target="_blank" rel="noopener noreferrer" href="https://www.groomfit.in/invite-affair/#inside">Explore Invite Affair</a></aside>
 <footer><div class="wrap"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="mu sm">Feel Beautiful. Feel Confident.  · <a href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a></p><p class="mu sm">Private report. Food values are estimates. This is coaching guidance, not medical advice.</p></div></footer>
 <a id="wabtn" target="_blank" rel="noopener" href="https://wa.me/919588859960">WhatsApp us</a>
 <button class="primary" id="botbtn" type="button" hidden>Ask a question</button>
@@ -509,7 +509,6 @@ function start(j){
   const first=D.client.split(' ')[0];
   const wa=m=>'https://wa.me/919588859960?text='+encodeURIComponent('Hi BrideFit, this is '+(visitor||first)+'. '+m);
   $('wabtn').href=wa('I have a question about my plan.');
-  $('invbtn').href=wa('I would like to know about Invite Affair wedding invitations.');
   $('hello').textContent='Welcome, '+first+'. You are progressing very well.';
   $('momentum').textContent='Keep up the momentum, '+first+'.';
   const tm=new Date(t(today)+DAY).toISOString().slice(0,10);
