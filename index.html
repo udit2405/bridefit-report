@@ -92,17 +92,43 @@ footer{margin-top:70px;border-top:1px solid var(--ln);padding:28px 0 48px}
 @media(max-width:620px){.meal{grid-template-columns:1fr auto;gap:6px 14px}.meal>.eyebrow{grid-column:1/-1}.ex{grid-template-columns:22px 1fr}.ex .set{grid-column:2;text-align:left;max-width:none}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .lock{max-width:360px;margin:18vh auto;padding:0 20px;text-align:center}.lock input{width:100%;margin:18px 0 10px;text-align:center}.lock button{width:100%}[hidden]{display:none!important}
+#botbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 6px 24px #000}
+#bot{position:fixed;right:16px;bottom:16px;z-index:10;width:min(420px,calc(100vw - 32px));height:min(620px,calc(100vh - 32px));height:min(620px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--gold);border-radius:18px;padding:14px;box-shadow:0 12px 48px #000}
+#bot .top{display:flex;justify-content:space-between;align-items:center;gap:10px}#bot .top button{padding:4px 14px}
+#thread{flex:1;min-height:0;overflow-y:auto;position:relative;overflow-wrap:anywhere;font-size:14.5px;margin-top:6px}
+#bchips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 0}#bchips button{white-space:nowrap;font-size:12.5px;padding:5px 12px}
+#bot .form{flex-wrap:nowrap;margin-top:10px}
+nav .wrap{flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;overflow:visible}
+.navbtns{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px}
+nav .navbtns a{border:1px solid var(--ln);border-radius:999px;padding:7px 14px;color:var(--fg)}
+nav .navbtns a:hover{border-color:var(--gold)}
+nav .navbtns a.now{background:var(--gold);border-color:var(--gold);color:#111;font-weight:500}
+nav .brand{font-size:26px;color:var(--rose)}nav .logo{white-space:nowrap}
+html{scroll-padding-top:120px}
+@media(max-width:640px){
+html{scroll-padding-top:136px}
+input,select,textarea{font-size:16px!important}
+button{min-height:40px;touch-action:manipulation}
+nav .wrap{display:block;padding-top:8px;padding-bottom:8px}
+nav .logo{display:block;margin-bottom:6px}nav .brand{font-size:22px}
+.navbtns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;overflow:visible;padding:0}
+nav .navbtns a{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-height:38px;padding:4px 6px;margin:0;font-size:13px;white-space:nowrap}
+nav .navbtns a#navweek,nav .navbtns a#navask{grid-column:span 3}
+#bot{inset:0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+#botbtn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+footer{padding-bottom:80px}
+}
+nav{background:var(--bg,#080808)}
 </style>
 </head>
 <body>
 <form class="lock" id="lock"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><input type="password" id="pw" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button class="primary" id="open">Open report</button><p class="sm mu" id="lstat" role="status"></p></form>
 <div id="app" hidden>
-<header class="wrap"><a class="brand" href="https://www.groomfit.in/BrideFit.html">BrideFit</a><span class="by">by GroomFit</span></header>
+<nav><div class="wrap"><span class="logo"><a class="brand" href="https://www.groomfit.in/BrideFit.html">BrideFit</a><span class="by">by GroomFit</span></span><div class="navbtns"><a href="#progress">Progress</a><a href="#plan">Plan &amp; history</a><a href="#log">Weigh-ins</a><a href="#plan" id="navweek" class="now">Current week</a><a href="#" id="navask">Ask</a></div></div></nav>
 <div class="wrap hero">
   <div><div class="eyebrow" id="who"></div><h1>Your transformation,<br>week by week</h1><p class="mu" id="sub">Loading your report…</p></div>
   <div class="count"><b id="days">–</b><span class="sm mu">days to your wedding</span></div>
 </div>
-<nav><div class="wrap"><a href="#progress">Progress</a><a href="#plan">Plans &amp; history</a><a href="#log">Weigh-ins</a></div></nav>
 <main class="wrap">
 <section id="progress">
   <h2>Progress</h2>
@@ -132,6 +158,8 @@ footer{margin-top:70px;border-top:1px solid var(--ln);padding:28px 0 48px}
 </section>
 </main>
 <footer><div class="wrap"><span class="brand">BrideFit</span><span class="by">by GroomFit</span><p class="mu sm">Feel Beautiful. Feel Confident.  · <a href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a></p><p class="mu sm">Private report. Food values are estimates. This is coaching guidance, not medical advice.</p></div></footer>
+<button class="primary" id="botbtn" type="button" hidden>Ask a question</button>
+<aside id="bot" aria-label="BrideFit assistant" hidden><div class="top"><h3>Ask BrideFit</h3><button type="button" id="botclose">Close</button></div><div id="thread" aria-live="polite"></div><div id="bchips" class="chips"></div><form class="form" id="bform"><input class="grow" id="bq" placeholder="What did I eat on 4 Nov?" maxlength="200" aria-label="Your question"><button class="primary">Ask</button></form></aside>
 </div>
 <script>
 (function(){
@@ -235,6 +263,160 @@ $('rail').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wi=+b.da
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;if(day===7)day=0;show()};
 $('panel').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;day=+b.dataset.d;panel()};
 /* ---------- start ---------- */
+/* ---------- assistant: answers from the report data ---------- */
+const MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const addDays=(d,n)=>new Date(t(d)+n*DAY).toISOString().slice(0,10);
+const dow=d=>(new Date(t(d)).getUTCDay()+6)%7;
+const nice=d=>DN[dow(d)]+' '+fmt(d);
+const iso=(day,mon)=>{const y=mon>=9?2026:2027,d=`${y}-${String(mon).padStart(2,'0')}-${String(day).padStart(2,'0')}`;return !isNaN(t(d))&&new Date(t(d)).getUTCDate()===day?d:null};
+
+function findDates(q){
+  const M='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+  let m,out=[];
+  // ranges like "3-8 nov" or "3 nov to 8 nov"
+  if(m=q.match(new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:${M})?\\s*(?:-|–|to|till|until)\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?${M}`))){
+    const a=iso(+m[1],MONTHS[m[2]||m[4]]),b=iso(+m[3],MONTHS[m[4]]);
+    if(a&&b&&a<=b){for(let d=a;d<=b&&out.length<31;d=addDays(d,1))out.push(d);return{dates:out}}
+  }
+  for(const re of [new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?${M}`,'g'),new RegExp(`${M}\\s*(\\d{1,2})(?:st|nd|rd|th)?\\b`,'g')]){
+    for(const x of q.matchAll(re)){const dayFirst=/^\d/.test(x[0]),d=iso(+x[dayFirst?1:2],MONTHS[x[dayFirst?2:1]]);if(d)out.push(d)}
+    if(out.length)return{dates:[...new Set(out)]};
+  }
+  if(m=q.match(/\b(\d{1,2})\/(\d{1,2})\b/)){const d=iso(+m[1],+m[2]);if(d)return{dates:[d]}}
+  if(/day before yesterday/.test(q))return{dates:[addDays(today,-2)]};
+  if(/yesterday/.test(q))return{dates:[addDays(today,-1)]};
+  if(/today|tonight/.test(q))return{dates:[today]};
+  if(/tomorrow/.test(q))return{dates:[addDays(today,1)]};
+  const span=(a,n)=>Array.from({length:n},(_,i)=>addDays(a,i)),mon=addDays(today,-dow(today));
+  if(/this week/.test(q))return{dates:span(mon,7)};
+  if(/last week/.test(q))return{dates:span(addDays(mon,-7),7)};
+  if(/next week/.test(q))return{dates:span(addDays(mon,7),7)};
+  if(m=q.match(/week\s*(\d)/)){const w=weeks.find(w=>D.training[w.train].name==='Week '+m[1]);if(w){const all=weeks.filter(x=>x.train===w.train);return{dates:span(w.start,all.length*7),week:'Week '+m[1]}}}
+  const days=['mon','tue','wed','thu','fri','sat','sun'];
+  if(m=q.match(/\b(mon|tues?|wed(nes)?|thu(rs)?|fri|satur|sat|sun)(day)?\b/)){const i=days.indexOf(m[1].slice(0,3));let d=addDays(mon,i);const future=/should|next|plan|will|is my|whats/.test(q);if(future&&d<today)d=addDays(d,7);if(!future&&d>today)d=addDays(d,-7);return{dates:[d],ask:m[0]}}
+  if(m=q.match(new RegExp(`\\b(?:in|during|for|of)\\s+${M}\\b`))){const n=MONTHS[m[1]],s=iso(1,n);if(s){for(let d=s;+d.slice(5,7)===n;d=addDays(d,1))out.push(d);return{dates:out,month:true}}}
+  return{dates:[]};
+}
+
+const weekOf=d=>weeks.find(w=>inWeek(d,w));
+const macroLine=o=>[o.kcal!=null&&o.kcal+' kcal',o.p!=null&&'P '+o.p+' g',o.c!=null&&'C '+o.c+' g',o.f!=null&&'F '+o.f+' g'].filter(Boolean).join(', ');
+function plannedFood(d,meal){
+  const w=weekOf(d);if(!w)return'';const p=D.diets[w.diet],want=m=>!meal||m.toLowerCase()===meal;
+  if(p.days){const x=p.days[dow(d)];return `Planned menu (${p.name}):\n`+x.meals.filter(m=>want(m.m)).map(m=>`• ${m.m}: ${m.food} (${m.kcal} kcal)`).join('\n')+(meal?'':`\nDay total: ${macroLine(x.t)}`)}
+  return `Planned (${p.name}, pick one per meal):\n`+p.options.filter(g=>want(g.m)).map(g=>`• ${g.m}: `+g.options.map(o=>o.o+') '+o.food).join('; ')).join('\n');
+}
+function plannedTraining(d){
+  const w=weekOf(d);if(!w)return'';const p=D.training[w.train],s=p.days[DN[dow(d)]];
+  return `Planned training (${p.name}): ${s.name}`+(s.ex.length?'\n'+s.ex.map(e=>`• ${e.n}: ${e.s}`).join('\n'):' – '+s.focus);
+}
+const sessions=d=>D.logs.filter(l=>l.date===d);
+const sessionText=l=>`${l.title}${l.note?' – '+l.note:''}`+(l.ex.length?'\n'+l.ex.map(e=>`• ${e[0]}: ${e[1]}`).join('\n'):'');
+const weightOn=d=>weighins().find(w=>w.date===d);
+
+function dayAnswer(d,want,meal){
+  const e=D.diary[d]||{food:[],events:[]},future=d>today,out=[];
+  if(want.food){
+    let f=e.food;
+    if(meal){const hit=f.filter(x=>x.toLowerCase().startsWith(meal));if(hit.length)f=hit;else if(f.length)out.push(`No separate ${meal} entry; here is what was shared.`)}
+    if(want.planOnly||future){out.push(plannedFood(d,meal)||'No plan for that date.')}
+    else if(f.length)out.push('What you ate:\n'+f.map(x=>'• '+x).join('\n'));
+    else out.push('You did not report your food for this day.\n'+plannedFood(d,meal));
+  }
+  if(want.train){
+    const s=sessions(d);
+    if(want.planOnly||future)out.push(plannedTraining(d));
+    else if(s.length)out.push('Workout:\n'+s.map(sessionText).join('\n'));
+    else out.push('No workout was logged for this day.'+(e.events.length?'':'\n'+plannedTraining(d)));
+  }
+  if(want.weight){const w=weightOn(d);out.push(w?`Weight: ${w.kg} kg${w.note?' ('+w.note+')':''}.`:'No weigh-in on this day.')}
+  if(want.all){
+    if(e.food.length)out.push('Food:\n'+e.food.map(x=>'• '+x).join('\n'));
+    sessions(d).forEach(s=>out.push('Workout: '+sessionText(s)));
+    if(future){out.push(plannedFood(d));out.push(plannedTraining(d))}
+  }
+  if((want.all||want.train||want.weight)&&e.events.length)out.push('Notes:\n'+e.events.map(x=>'• '+x).join('\n'));
+  return `${nice(d)}\n\n`+(out.filter(Boolean).join('\n\n')||'Nothing was shared in the chat for this day.');
+}
+
+const EXERCISES=[['bulgarian|split squat','bulgarian split'],['hack','hack squat'],['back squat','^back squat'],['sumo|goblet','sumo|goblet'],['squat','^back squat'],['deadlift|rdl','deadlift'],['incline.*(barbell|bench)|incline press','incline barbell'],['incline.*(db|dumb)','incline db press|incline dumbbell press'],['bench','^bench press'],['chest press','chest press'],['hip thrust','hip thrust'],['pull.?down','pulldown'],['pull.?up|chin','pull-up|chin-up'],['row','row'],['shoulder|overhead press|military','shoulder press|overhead db press|military'],['lateral','lateral'],['curl','curl'],['tricep|pushdown','tricep'],['leg press','leg press'],['leg ext','leg extension'],['leg curl|hamstring','leg curl|hamstring curl'],['lunge','lunge'],['calf','calf'],['face pull|reverse pec','face pull|reverse pec'],['crunch|abs','crunch|leg raise']];
+function exerciseAnswer(q){
+  const hit=EXERCISES.find(([k])=>new RegExp(k).test(q));if(!hit)return null;
+  const re=new RegExp(hit[1],'i'),rows=[];
+  D.logs.forEach(l=>l.ex.forEach(([n,v])=>{if(re.test(n))rows.push({d:l.date,n,v})}));
+  if(!rows.length)return'I could not find that exercise in your logged sessions.';
+  let best=null;
+  rows.forEach(r=>{if(/assist\)|pull-up|chin-up|raise$|crunch$/i.test(r.n)&&!/lateral|calf/i.test(r.n))return;
+    r.v.split('·').forEach(s=>{if(/^\s*(Bar|BW|Setting)|^\s*\d+ × /i.test(s))return;const k=parseFloat(s);if(k&&(!best||k>best.k))best={k,d:r.d,s:s.trim(),n:r.n}})});
+  return (best?`Heaviest logged: ${best.s}${/kg/.test(best.s)?'':' (kg)'} on ${fmt(best.d)} (${best.n}).\n\n`:'')+'History:\n'+rows.map(r=>`• ${fmt(r.d)} – ${r.n}: ${r.v}`).join('\n');
+}
+
+const STOP=new Set('a an the i me my we you your did do does was were is are am be been have has had what when which how why who where on in at of to for from with and or it this that any can could should would will about tell show give please there all much many some'.split(' '));
+function search(q){
+  const words=q.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.length>4?w.replace(/(ing|ed|es|s)$/,''):w);
+  if(!words.length)return null;
+  const pool=[];
+  Object.entries(D.diary).forEach(([d,e])=>e.food.concat(e.events).forEach(x=>pool.push({d,x})));
+  D.extras.forEach(p=>p.items.forEach(i=>pool.push({d:null,x:`${p.name} – ${i.n}: ${i.s}${i.cue?' ('+i.cue+')':''}`})));
+  const scored=pool.map(r=>({...r,s:words.filter(w=>r.x.toLowerCase().includes(w)).length})).filter(r=>r.s);
+  if(!scored.length)return null;
+  const max=Math.max(...scored.map(r=>r.s)),top=scored.filter(r=>r.s===max);
+  return `Found ${top.length} mention${top.length>1?'s':''}:\n`+top.slice(-10).map(r=>`• ${r.d?fmt(r.d)+': ':''}${r.x}`).join('\n')+(top.length>10?'\n(showing the latest 10)':'');
+}
+
+function answer(raw){
+  const q=raw.toLowerCase().replace(/[’']/g,'').replace(/\s+/g,' ').trim();
+  const w=weighins(),last=w[w.length-1];
+  if(/^(hi|hello|hey|thanks|thank you|ok)\b/.test(q)&&q.length<20)return'Hi! Ask me about any day since 28 September – food, workouts, weight, plans or what the coach said.';
+  if(/(pain|hurt|dizz|faint|breathless|medicine|tablet|injur)/.test(q)&&/(should|can|what do|help|\?)/.test(q))return'I cannot give medical advice. Please speak to a doctor and tell coach Amit.\n\n'+(search(q)||'');
+  if(/wedding|days left|how (long|many days)|mehendi|sangeet|reception|haldi/.test(q))return `${Math.max(0,Math.ceil((t(D.wedding)-t(today))/DAY))} days to go.\n`+D.events.map(e=>`• ${e[0]}: ${e[1]}`).join('\n');
+  const {dates,month,week}=findDates(q);
+  if(/body (scan|fat|comp)|\bbca\b|inbody|muscle mass|visceral|\bbmi\b|\bbmr\b/.test(q))return `Body scans, ${D.inbody.dates.join(' and ')}:\n`+D.inbody.rows.map(r=>`• ${r[0]}: ${r[2]} → ${r[3]} ${r[1]}`).join('\n')+'\n'+D.inbody.note;
+  if(/measurement|waist|hips|chest size|thigh/.test(q))return `Measurements on ${D.measure.date}:\n`+D.measure.rows.map(r=>`• ${r[0]}: ${r[1]} cm`).join('\n')+'\nNo later measurements were shared.';
+  const meal=(q.match(/breakfast|lunch|snack|dinner/)||[])[0];
+  const want={
+    food:!!meal||/\b(eat|ate|eaten|food|diet|meal|menu|calorie|kcal|protein|carb|macro|nutrition|drink|drank)/.test(q),
+    train:/work\s?out|exercis|train|gym|cardio|walk|lift|session/.test(q),
+    weight:/\bweigh(t|ed)?\b/.test(q)&&!/weight training|weights/.test(q),
+    planOnly:/should|plan|supposed|prescribed|menu|goal|target/.test(q)
+  };
+  if(!want.food&&!want.train&&!want.weight)want.all=true;
+  if(dates.length===1)return dayAnswer(dates[0],want,meal);
+  if(!dates.length&&/best|heaviest|max|history|progress|how (heavy|much)|lift|squat|deadlift|bench|thrust|press|curl|row|lunge|calf|pulldown|pull.?up|chin/.test(q)&&!/protein|calorie|weight loss/.test(q)){const a=exerciseAnswer(q);if(a)return a}
+  if(dates.length>1){
+    const ex=exerciseAnswer(q);
+    if(want.weight){const x=w.filter(p=>dates.includes(p.date));return x.length?x.map(p=>`• ${fmt(p.date)}: ${p.kg} kg`).join('\n'):'No weigh-ins in that period.'}
+    if((want.planOnly||week&&!/\b(ate|did|logged)\b/.test(q))&&want.food){const p=D.diets[(weekOf(dates[0])||weeks[weeks.length-1]).diet];return `${p.name}: ${p.goal.kcal} kcal and ${p.goal.p} protein a day. ${p.style}.\nAsk for a single day to see its meals.`}
+    const lines=[];
+    dates.forEach(d=>{const e=D.diary[d],s=sessions(d),b=[];
+      if(want.food&&e&&e.food.length)b.push(e.food.join(' '));
+      if(want.train&&s.length)b.push(s.map(x=>x.title+(x.note?' ('+x.note+')':'')).join(', '));
+      if(want.all&&e)b.push(e.events.concat(e.food).join(' '));
+      if(b.length)lines.push(`• ${nice(d)}: ${b.join(' ')}`)});
+    if(!lines.length)return'Nothing was shared for that period.';
+    return (month&&lines.length>12?lines.slice(-12).concat('(latest 12 days; ask for a date to see more)'):lines).join('\n')+(ex&&want.train?'\n\n'+ex:'');
+  }
+  if(want.weight||/lost|kgs?\b/.test(q))return `Latest: ${last.kg} kg on ${fmt(last.date)}. Start: ${D.start} kg. Change: ${(last.kg-D.start).toFixed(2)} kg. Target: ${D.target} kg.\n\nAll weigh-ins:\n`+w.map(p=>`• ${fmt(p.date)}: ${p.kg} kg`).join('\n');
+  if(want.planOnly&&(want.food||want.train))return dayAnswer(today,want,meal);
+  const found=search(q);if(found)return found;
+  return'I could not find that in the chat history or plans. Try a date ("what did I eat on 4 Nov"), an exercise ("best deadlift"), "weight", "body scan", or a word like "whey" or "Jaisalmer".';
+}
+
+function bubble(text,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=text;$('thread').appendChild(d);return d}
+function ask(q){
+  bubble(q,true);
+  let a;try{a=answer(q)}catch(err){a='Sorry, I could not work that one out. Try asking with a date.'}
+  const el=bubble(a.trim()),th=$('thread');th.scrollTop=el.offsetTop-th.offsetTop-40;
+}
+function initBot(){
+  $('botbtn').hidden=false;
+  const open=v=>{$('bot').hidden=!v;$('botbtn').hidden=v;if(v)$('bq').focus()};
+  $('botbtn').onclick=()=>open(true);$('botclose').onclick=()=>open(false);
+  $('navask').onclick=e=>{e.preventDefault();open(true)};
+  $('bform').onsubmit=e=>{e.preventDefault();const q=$('bq').value.trim();if(q){$('bq').value='';ask(q)}};
+  bubble('Ask me anything from your chat history and plans since 28 September.');
+  ['What did I eat on 4 Nov?','Best deadlift','What should I eat tomorrow?','How is my weight?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('bchips').appendChild(b)});
+}
+
 function start(j){
   D=j;weeks=D.weeks;
   $('lock').hidden=true;$('app').hidden=false;
@@ -242,7 +424,8 @@ function start(j){
   const tm=new Date(t(today)+DAY).toISOString().slice(0,10);
   wi=weeks.findIndex(w=>inWeek(tm,w));if(wi<0)wi=tm<weeks[0].start?0:weeks.length-1;
   day=inWeek(today,weeks[wi])?(now.getDay()+6)%7:0;
-  statics();progress();rail();show();
+  statics();progress();rail();show();initBot();
+  $('navweek').onclick=e=>{e.preventDefault();let i=weeks.findIndex(w=>inWeek(today,w));if(i<0)i=weeks.length-1;wi=i;day=inWeek(today,weeks[i])?(now.getDay()+6)%7:0;tab='food';rail();show();$('plan').scrollIntoView()};
   let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;chart(weighins())}});
 }
 async function unlock(pass){
